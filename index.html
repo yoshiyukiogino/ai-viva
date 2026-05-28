@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>口頭試問 自動化システム</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="exam-card">
+        <p class="eyebrow">Oral Exam Assistant</p>
+        <h1>口頭試問 自動化システム</h1>
+        <p class="intro">
+          問題文を読み上げ、受験者の回答を音声認識で文字起こしして提出できる簡易システムです。
+        </p>
+
+        <div class="question-panel">
+          <div class="question-header">
+            <span class="question-label">問題</span>
+            <button id="nextQuestionButton" class="ghost-button" type="button">
+              次の問題へ
+            </button>
+          </div>
+          <p id="questionText" class="question-text"></p>
+          <div class="timer-panel">
+            <span class="timer-label">回答時間</span>
+            <span id="timerText" class="timer-value"></span>
+          </div>
+        </div>
+
+        <section class="admin-panel">
+          <div class="panel-header">
+            <h2>管理者設定</h2>
+          </div>
+          <div class="admin-grid">
+            <label class="field-label" for="questionEditor">設問文</label>
+            <textarea
+              id="questionEditor"
+              class="answer-textarea"
+              rows="4"
+              placeholder="設問文を入力してください。"
+            ></textarea>
+
+            <label class="field-label" for="timeLimitEditor">制限時間（秒）</label>
+            <input
+              id="timeLimitEditor"
+              class="text-input"
+              type="number"
+              min="10"
+              step="5"
+              placeholder="60"
+            />
+          </div>
+          <div class="controls admin-controls">
+            <button id="saveQuestionButton" class="primary-button" type="button">
+              現在の問題を保存
+            </button>
+          </div>
+        </section>
+
+        <div class="controls">
+          <button id="startButton" class="primary-button" type="button">
+            録音開始
+          </button>
+          <button id="stopButton" class="secondary-button" type="button" disabled>
+            停止
+          </button>
+          <button id="submitButton" class="accent-button" type="button">
+            提出
+          </button>
+        </div>
+
+        <div class="status-panel">
+          <p class="status-row">
+            <span class="status-label">状態</span>
+            <span id="statusText" class="status-pill">待機中</span>
+          </p>
+          <p id="supportText" class="support-text">
+            Chrome など Web Speech API 対応ブラウザでの利用を推奨します。
+          </p>
+        </div>
+
+        <section class="answer-panel">
+          <div class="panel-header">
+            <h2>認識された回答</h2>
+            <button id="clearButton" class="ghost-button" type="button">
+              クリア
+            </button>
+          </div>
+          <textarea
+            id="answerText"
+            class="answer-textarea"
+            rows="8"
+            placeholder="録音を開始すると、ここに音声認識結果が表示されます。"
+          ></textarea>
+        </section>
+
+        <section class="submission-panel">
+          <div class="panel-header">
+            <h2>提出内容</h2>
+          </div>
+          <div id="submissionResult" class="submission-result">
+            まだ提出されていません。
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
